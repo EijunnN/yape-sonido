@@ -1,0 +1,13 @@
+<resources>
+    <color name="yape_purple">#742384</color>
+    <color name="yape_purple_dark">#4A1657</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+
+    <!-- Estados -->
+    <color name="success">#FF1E8E4E</color>
+    <color name="success_bg">#261E8E4E</color>
+    <color name="pending">#FFB26A00</color>
+    <color name="pending_bg">#26B26A00</color>
+    <color name="recording">#FFD32F2F</color>
+</resources>

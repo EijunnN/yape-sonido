@@ -1,0 +1,49 @@
+<resources>
+    <string name="app_name">Mi Sonido Yape</string>
+    <string name="subtitle">Reemplaza el sonido de aviso cuando recibes un Yape por el tuyo.</string>
+
+    <string name="step1_title">1. Activa el acceso a notificaciones</string>
+    <string name="perm_missing">Estado: sin permiso. La app aún no puede detectar los Yape.</string>
+    <string name="perm_granted">Estado: permiso activo. Detectando Yape.</string>
+    <string name="perm_open_settings">Activar acceso a notificaciones</string>
+    <string name="perm_open_settings_ok">Abrir ajustes de notificaciones</string>
+    <string name="perm_audio_denied">Sin permiso de micrófono no se puede grabar.</string>
+
+    <string name="step2_title">2. Elige tu sonido</string>
+    <string name="sound_none">Aún no has elegido un sonido.</string>
+    <string name="sound_ready">Sonido personalizado listo.</string>
+    <string name="record">Grabar sonido</string>
+    <string name="stop_recording">Detener grabación</string>
+    <string name="upload">Subir</string>
+    <string name="test">Probar</string>
+    <string name="recording_started">Grabando… pulsa Detener cuando termines.</string>
+    <string name="recording_error">No se pudo iniciar la grabación.</string>
+    <string name="sound_saved">Sonido guardado.</string>
+    <string name="sound_error">No se pudo guardar el sonido.</string>
+    <string name="no_sound_yet">Primero graba o sube un sonido.</string>
+
+    <string name="step3_title">Silencia el sonido original de Yape</string>
+    <string name="step3_body">Para que no suene doble, silencia el sonido del canal de notificación de Yape. Toca el botón y entra a Sonido → Silencio.</string>
+    <string name="open_yape_settings">Abrir notificaciones de Yape</string>
+
+    <string name="step1_title_short">Activa el acceso a notificaciones</string>
+    <string name="step2_title_short">Elige tu sonido</string>
+
+    <!-- Onboarding -->
+    <string name="onb_title">Tu sonido, tu Yape</string>
+    <string name="onb_subtitle">Personaliza el aviso cuando recibes un pago.</string>
+    <string name="onb_b1">Graba o sube el sonido que tú quieras</string>
+    <string name="onb_b2">Suena cada vez que recibes un Yape</string>
+    <string name="onb_b3">Sin modificar la app de Yape</string>
+    <string name="onb_start">Empezar</string>
+
+    <!-- Info del sonido actual -->
+    <string name="sound_default_name">Mi sonido</string>
+    <string name="sound_recorded_name">Grabación</string>
+    <string name="sound_uploaded_name">Sonido subido</string>
+
+    <!-- Estado del silenciado de Yape -->
+    <string name="yape_silenced">Yape silenciado</string>
+    <string name="yape_sounding">Yape aún suena — tócalo para silenciar</string>
+    <string name="yape_unknown">Silencia el sonido de Yape</string>
+</resources>
