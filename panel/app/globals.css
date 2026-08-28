@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+  GRABADO DE VALOR
+
+  El mundo es el papel moneda peruano: papel de seguridad gris-verde, tinta calcográfica
+  petróleo, guilloche fino, numeración seriada y tintas de denominación. Claro por decisión
+  de escena, no por costumbre: quien más usa esto lo mira en un celular detrás de un
+  mostrador, con luz de calle entrando y reflejos en la pantalla; ahí el papel gana y el
+  fondo oscuro pierde. La tinta profunda se reserva para la cédula del día, que se imprime
+  en negativo como el reverso de un billete.
+*/
+
+@theme {
+  --font-valor: var(--f-valor), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--f-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-serie: var(--f-serie), ui-monospace, monospace;
+}
+
+:root {
+  /* Papel de seguridad: crudo con tinte frío, nunca crema cálida. */
+  --papel: #e7e8e0;
+  --papel-alto: #f2f3ec;
+  --papel-hundido: #dcded3;
+
+  /* Tinta calcográfica. */
+  --tinta: #10242b;
+  --tinta-media: #46595e;
+  /* Contraste ≥4.5:1 sobre el papel: este tono también viste los placeholders. */
+  --tinta-tenue: #56656a;
+
+  /* Tintas de denominación: el valor, la alerta y las emisiones por teléfono. */
+  --denom-verde: #12654a;
+  --denom-naranja: #b1521c;
+  --denom-azul: #1f4e87;
+  --denom-rosa: #98325c;
+  --denom-violeta: #4b3b86;
+  --denom-cian: #0d5f68;
+
+  --linea: color-mix(in oklab, var(--tinta) 16%, transparent);
+  --linea-fuerte: color-mix(in oklab, var(--tinta) 34%, transparent);
+
+  /* Relieve calcográfico: desplazamiento real y difuminado, nunca un halo. */
+  --relieve: 0 1px 1px rgb(16 36 43 / 0.08), 0 10px 24px -14px rgb(16 36 43 / 0.45);
+  --relieve-alto: 0 2px 3px rgb(16 36 43 / 0.1), 0 22px 44px -22px rgb(16 36 43 / 0.55);
+}
+
+html {
+  background: var(--papel);
+}
+
+body {
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--font-ui);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Cifras en columna: ancho fijo o el ojo compara mal. */
+.cifra {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.serie {
+  font-family: var(--font-serie);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.valor {
+  font-family: var(--font-valor);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+/*
+  La cédula: el bloque del día impreso en negativo, como el reverso de un billete.
+  El guilloche vive dentro de ella y en ningún otro sitio — sobre una lista de 150 filas
+  la filigrana es ruido, y el número siempre gana.
+*/
+.cedula {
+  position: relative;
+  overflow: hidden;
+  background: var(--tinta);
+  color: var(--papel-alto);
+  /*
+    Sin sombra: un impreso no levita sobre su propio papel. Con `--relieve-alto` la emisión
+    se leía como una tarjeta flotante en escritorio, que es justo la lectura que este mundo
+    rechaza. El contraste tinta/papel ya la separa de sobra.
+  */
+}
+
+.cedula-borde {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid color-mix(in oklab, var(--papel) 26%, transparent);
+  pointer-events: none;
+}
+
+/* Microtexto del borde: real, legible con lupa, invisible como textura. */
+.microtexto {
+  font-family: var(--font-serie);
+  font-size: 5px;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--papel) 42%, transparent);
+  user-select: none;
+}
+
+/* Filete de separación entre bloques de hora: la línea de un impreso, no un borde de tabla. */
+.filete {
+  border-top: 1px solid var(--linea);
+}
+
+.filete-doble {
+  border-top: 3px double var(--linea-fuerte);
+}
+
+/*
+  Un solo momento de movimiento en toda la página: la cédula del día se imprime al cargar,
+  de abajo hacia arriba, como sale una hoja de la prensa. Nada más se anima.
+*/
+@keyframes imprime {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.imprime {
+  animation: imprime 560ms cubic-bezier(0.16, 0.84, 0.28, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imprime {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--denom-naranja);
+  outline-offset: 2px;
+}
+
+/*
+  El triángulo nativo de <details> es un glifo del sistema y no pertenece a este mundo:
+  se oculta y el desplegable se anuncia con su propio texto o con un icono dibujado.
+*/
+.marcador-oculto {
+  list-style: none;
+}
+
+.marcador-oculto::-webkit-details-marker {
+  display: none;
+}
+
+/* El campo de búsqueda se usa a diario: merece estado propio, no el del navegador. */
+.campo {
+  background: var(--papel-alto);
+  border: 1px solid var(--linea-fuerte);
+  color: var(--tinta);
+}
+
+.campo::placeholder {
+  color: var(--tinta-tenue);
+}
+
+.campo:focus {
+  border-color: var(--tinta);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--tinta) 12%, transparent);
+}
