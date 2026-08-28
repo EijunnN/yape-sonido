@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Todo el tráfico va por HTTPS, con una única excepción: localhost.
+
+    Sirve para desarrollo — con `adb reverse tcp:3000 tcp:3000` el teléfono alcanza el
+    servidor Next.js de la PC como si fuera local. No abre ningún agujero real: localhost
+    no sale del dispositivo, así que no hay tráfico interceptable en la red.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <!-- Host de la máquina anfitriona desde el emulador de Android -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

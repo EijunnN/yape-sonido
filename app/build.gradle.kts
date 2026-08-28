@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -14,14 +15,22 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+
     }
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     buildTypes {
+        debug {
+            // Con `adb reverse tcp:3000 tcp:3000`, el teléfono alcanza el `next dev` de la PC.
+            buildConfigField("String", "DEFAULT_BACKEND_URL", "\"http://localhost:3000\"")
+        }
         release {
+            // En producción la URL la escribe el usuario al vincular; no hay valor por defecto.
+            buildConfigField("String", "DEFAULT_BACKEND_URL", "\"\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -45,4 +54,14 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.activity:activity-ktx:1.9.2")
+
+    // Guarda los eventos localmente: si no hay internet, nada se pierde.
+    implementation("androidx.room:room-runtime:2.6.1")
+    implementation("androidx.room:room-ktx:2.6.1")
+    ksp("androidx.room:room-compiler:2.6.1")
+
+    // Sube los eventos pendientes con reintentos, aunque la app esté cerrada.
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+
+    testImplementation("junit:junit:4.13.2")
 }

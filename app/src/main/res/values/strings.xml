@@ -46,4 +46,25 @@
     <string name="yape_silenced">Yape silenciado</string>
     <string name="yape_sounding">Yape aún suena — tócalo para silenciar</string>
     <string name="yape_unknown">Silencia el sonido de Yape</string>
+
+    <!-- Paso 4: panel web -->
+    <string name="step4_title">Conecta con tu panel</string>
+    <string name="step4_body">Envía cada yape que recibas a tu panel web para ver quién te paga y cuánto, sin anotar nada a mano.</string>
+    <string name="panel_not_linked">Sin conectar</string>
+    <string name="panel_linked">Conectado a %1$s</string>
+    <string name="panel_link">Conectar con el panel</string>
+    <string name="panel_manage">Cambiar conexión</string>
+
+    <!-- Pantalla de vinculación -->
+    <string name="pairing_title">Conectar con el panel</string>
+    <string name="pairing_body">Entra a tu panel web, ve a Teléfonos y genera un código. Luego escríbelo aquí antes de que caduque.</string>
+    <string name="pairing_url_hint">Dirección del panel (https://…)</string>
+    <string name="pairing_code_hint">Código de 6 dígitos</string>
+    <string name="pairing_submit">Conectar</string>
+    <string name="pairing_working">Conectando…</string>
+    <string name="pairing_ok">Conectado a %1$s</string>
+    <string name="pairing_ok_generic">tu negocio</string>
+    <string name="pairing_current">Este teléfono envía sus yapes a %1$s</string>
+    <string name="pairing_unlink">Desconectar este teléfono</string>
+    <string name="pairing_unlinked">Teléfono desconectado. Los yapes se siguen guardando aquí.</string>
 </resources>

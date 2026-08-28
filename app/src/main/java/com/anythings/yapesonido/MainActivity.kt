@@ -17,7 +17,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.widget.TextViewCompat
+import androidx.lifecycle.lifecycleScope
+import com.anythings.yapesonido.data.EventReprocessor
 import com.anythings.yapesonido.databinding.ActivityMainBinding
+import com.anythings.yapesonido.sync.UploadScheduler
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
@@ -66,6 +71,18 @@ class MainActivity : AppCompatActivity() {
             if (SoundRepository.hasSound(this)) SoundPlayer.play(applicationContext)
         }
         binding.btnYapeSettings.setOnClickListener { openYapeNotificationSettings() }
+        binding.btnPanel.setOnClickListener {
+            startActivity(Intent(this, PairingActivity::class.java))
+        }
+
+        // Si ya está vinculado, asegura que el latido siga programado tras reinstalar o
+        // actualizar: WorkManager no conserva trabajos entre instalaciones.
+        if (Prefs.isPaired(this)) UploadScheduler.scheduleHeartbeat(this)
+
+        // Tras actualizar la app, releer con el parser nuevo lo que se guardó con el viejo.
+        lifecycleScope.launch(Dispatchers.IO) {
+            runCatching { EventReprocessor.run(applicationContext) }
+        }
 
         updateRecordButton()
     }
@@ -75,6 +92,7 @@ class MainActivity : AppCompatActivity() {
         refreshPermissionStatus()
         refreshSoundStatus()
         refreshYapeStatus()
+        refreshPanelStatus()
     }
 
     // ---------- Grabación ----------
@@ -202,6 +220,20 @@ class MainActivity : AppCompatActivity() {
             false -> setChip(binding.tvYapeStatus, false, "", getString(R.string.yape_sounding))
             null -> setChip(binding.tvYapeStatus, false, "", getString(R.string.yape_unknown))
         }
+    }
+
+    private fun refreshPanelStatus() {
+        val paired = Prefs.isPaired(this)
+        val business = Prefs.getBusinessName(this)
+        setChip(
+            binding.tvPanelStatus,
+            paired,
+            getString(R.string.panel_linked, business ?: getString(R.string.pairing_ok_generic)),
+            getString(R.string.panel_not_linked)
+        )
+        // El botón lleva a la misma pantalla siempre; solo cambia cómo se anuncia.
+        binding.btnPanel.text =
+            if (paired) getString(R.string.panel_manage) else getString(R.string.panel_link)
     }
 
     /** Chip de estado: verde con check si está hecho, ámbar con círculo si está pendiente. */
