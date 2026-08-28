@@ -1,7 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("com.google.devtools.ksp")
+}
+
+/**
+ * Credenciales de firma, fuera del repositorio (ver `keystore.properties.example`).
+ *
+ * Si el archivo no está, el build no falla: se compila el release sin firmar. Así una
+ * máquina nueva o un CI pueden clonar y compilar sin tener la clave, que es justo lo que
+ * se quiere de un secreto.
+ */
+val keystoreProperties = Properties().apply {
+    val f = rootProject.file("keystore.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -23,6 +37,18 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        create("release") {
+            val storeFileName = keystoreProperties.getProperty("storeFile")
+            if (storeFileName != null) {
+                storeFile = rootProject.file(storeFileName)
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Con `adb reverse tcp:3000 tcp:3000`, el teléfono alcanza el `next dev` de la PC.
@@ -31,6 +57,9 @@ android {
         release {
             // En producción la URL la escribe el usuario al vincular; no hay valor por defecto.
             buildConfigField("String", "DEFAULT_BACKEND_URL", "\"\"")
+            // Sin `keystore.properties` sale un APK sin firmar, que no se puede instalar.
+            signingConfig = signingConfigs.getByName("release")
+                .takeIf { keystoreProperties.getProperty("storeFile") != null }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

@@ -120,6 +120,35 @@ export JAVA_HOME="/c/Program Files/Android/Android Studio/jbr"
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+El APK de debug apunta por defecto a `http://localhost:3000`, pensado para desarrollo con
+`adb reverse tcp:3000 tcp:3000`.
+
+### APK de release
+
+La firma vive fuera del repositorio. Una vez por máquina:
+
+```bash
+keytool -genkeypair -v -keystore release.jks -alias yapesonido \
+        -keyalg RSA -keysize 4096 -validity 10000
+cp keystore.properties.example keystore.properties   # y rellena las contraseñas
+```
+
+```bash
+"$JAVA_HOME/bin/java" -classpath gradle/wrapper/gradle-wrapper.jar \
+  org.gradle.wrapper.GradleWrapperMain assembleRelease
+apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+```
+
+Sin `keystore.properties` el build **no falla**: produce un APK sin firmar. Así una máquina
+nueva o un CI pueden compilar sin tener la clave, que es lo que se espera de un secreto.
+
+> **Guarda copia de `release.jks` y de su contraseña.** Android exige que toda actualización
+> venga firmada con la misma clave: si se pierde, no hay forma de actualizar la app instalada.
+
+En release no hay URL por defecto — el usuario escribe la del panel al vincular — y el panel
+**debe servir por HTTPS**: `network_security_config.xml` solo admite tráfico en claro hacia
+`localhost`, `127.0.0.1` y `10.0.2.2`.
+
 ### Panel
 
 ```bash

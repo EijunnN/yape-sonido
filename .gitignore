@@ -69,3 +69,8 @@ next-env.d.ts
 
 # Capturas del panel: se regeneran con panel/scripts/capturar.mjs
 panel/.capturas/
+
+# Firma de release: NUNCA se versiona. Perder el keystore = no poder actualizar la app.
+*.jks
+*.keystore
+keystore.properties
